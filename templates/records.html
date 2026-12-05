@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Resource Records</h1>
+{% if db_error %}<div class="warning">Database connection issue: {{ db_error }}</div>{% endif %}
+<section class="panel">
+{% if rows %}
+<div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Quantity</th><th>Location</th><th>Notes</th><th>Action</th></tr></thead>
+<tbody>{% for row in rows %}<tr><td>{{ row.record_date }}</td><td>{{ row.resource_type }}</td><td>{{ row.quantity }} {{ row.unit }}</td><td>{{ row.location or '-' }}</td><td>{{ row.notes or '-' }}</td><td><form method="post" action="{{ url_for('delete_record', record_id=row.id) }}" onsubmit="return confirm('Delete this record?')"><button class="danger" type="submit">Delete</button></form></td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p>No records found.</p>{% endif %}
+</section>
+{% endblock %}
