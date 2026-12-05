@@ -7,12 +7,21 @@ app = Flask(green_campus)
 app.secret_key = "change-this-secret-key"
 
 # Update these settings to match your MySQL installation.
+
+import os
+import mysql.connector
+
 DB_CONFIG = {
-    "host": "127.0.0.1",
-    "user": "root",
-    "password": "thiru.25",  # Enter your MySQL password
-    "database": "green_campus"
+    "host": os.getenv("MYSQLHOST", "localhost"),
+    "port": int(os.getenv("MYSQLPORT", "3306")),
+    "user": os.getenv("MYSQLUSER", "root"),
+    "password": os.getenv("MYSQLPASSWORD", ""),
+    "database": os.getenv("MYSQLDATABASE", "green_campus")
 }
+
+def get_db_connection():
+    return mysql.connector.connect(**DB_CONFIG)
+
 
 def get_connection():
     return mysql.connector.connect(**DB_CONFIG)
